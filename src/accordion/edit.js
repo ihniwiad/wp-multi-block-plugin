@@ -59,6 +59,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const {
         openSingle,
+        isFaq,
         marginLeft,
         marginRight,
         marginBefore,
@@ -120,6 +121,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
         });
     };
 
+    // Update `isFaq` in all child blocks
+    const onChangeIsFaq = ( value ) => {
+        setAttributes( { isFaq: value } );
+        childBlocks.forEach( ( block ) => {
+            updateBlockAttributes( block.clientId, { isFaq: value } );
+        } );
+    };
+
     const onChangeOpenSingle = ( value ) => {
         setAttributes( { openSingle: value } );
     };
@@ -168,6 +177,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
                         checked={ !! openSingle }
                         onChange={ onChangeOpenSingle }
                         help={ __( 'If enabled, only one accordion item can be opened at a time.', 'bsx-blocks' ) }
+                    />
+                    <ToggleControl
+                        label={ __( 'FAQ', 'bsx-blocks' ) }
+                        checked={ !! isFaq }
+                        onChange={ onChangeIsFaq }
+                        help={ __( 'If enabled, schema.org FAQ rich snippet markup is added to the accordion and its items.', 'bsx-blocks' ) }
                     />
                 </PanelBody>
                 <PanelBody title={ __( 'Margin', 'bsx-blocks' ) }>

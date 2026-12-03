@@ -18,6 +18,10 @@
             "selector": "button span",
             "__experimentalRole": "content"
         },
+        "isFaq": {
+            "type": "boolean",
+            "default": true
+        },
         "headingLevel": {
             "type": "number",
             "default": 3

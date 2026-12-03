@@ -69,6 +69,11 @@ All your Plugin’s files except the `node_modules` will be copied to your WordP
 
 ## Versions
 
+### 1.0.1
+
+* Fixed accordion FAQ rich snippets
+* Updated accordion FAQ rich snippets as optional (default enabled)
+
 ### 1.0.0
 
 * Fixed *WordPress 7.1+* missing text align style (now stored in `attributes.style.typography.textAlign`).

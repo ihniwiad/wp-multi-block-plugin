@@ -13,6 +13,7 @@ export default function save( { attributes } ) {
 
     const {
         openSingle,
+        isFaq,
         marginLeft,
         marginRight,
         marginBefore,
@@ -30,8 +31,13 @@ export default function save( { attributes } ) {
         'data-acc-conf': openSingle ? '{ multipleOpen: false }' : '',
     } );
 
+    const faqAttributes = isFaq ? {
+        itemscope: '',
+        itemtype: 'https://schema.org/FAQPage',
+    } : {};
+
 	return (
-		<ul { ...useBlockProps.save( { className: ulClassNames, ...saveAttributes } ) } data-acc="">
+		<ul { ...useBlockProps.save( { className: ulClassNames, ...saveAttributes } ) } data-acc="" { ...faqAttributes }>
             <InnerBlocks.Content />
 		</ul>
 	);

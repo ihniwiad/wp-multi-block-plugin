@@ -52,6 +52,7 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 	const {
         uniqueId,
         title,
+        isFaq,
         headingLevel,
         open,
         headingId,
@@ -68,6 +69,21 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
             setAttributes({ uniqueId: `acc-${clientId}` });
         }
     }, [clientId, uniqueId, setAttributes]);
+
+    // Synchronize isFaq with parent block (also covers newly added items)
+    const parentIsFaq = useSelect(
+        ( select ) => {
+            const { getBlockRootClientId, getBlockAttributes } = select( blockEditorStore );
+            const parentId = getBlockRootClientId( clientId );
+            return parentId ? getBlockAttributes( parentId )?.isFaq : undefined;
+        },
+        [ clientId ]
+    );
+    useEffect( () => {
+        if ( typeof parentIsFaq === 'boolean' && parentIsFaq !== isFaq ) {
+            setAttributes( { isFaq: parentIsFaq } );
+        }
+    }, [ parentIsFaq, isFaq, setAttributes ] );
 
     // // get block parent attributes
     // const parentAttributes = useSelect(
